@@ -6,6 +6,8 @@
 
 * Running the tests or benchmarks no longer creates `~/.wn_data`
   ([#335])
+* Information content lookups can use shared adjective counts for satellite
+  adjectives.
 
 
 ## [v1.1.1]

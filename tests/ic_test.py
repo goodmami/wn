@@ -4,7 +4,7 @@ import pytest
 
 import wn
 import wn.ic
-from wn.constants import ADJ, ADV, NOUN, VERB
+from wn.constants import ADJ, ADJ_SAT, ADV, NOUN, VERB
 from wn.util import synset_id_formatter
 
 synset_id = {
@@ -139,3 +139,20 @@ def test_information_content():
     # info is a root but not the only one, so its IC is not 0.0
     assert wn.ic.information_content(info, ic) == -log(ic["n"][info.id] / ic["n"][None])
     assert wn.ic.information_content(samp, ic) == -log(ic["n"][samp.id] / ic["n"][None])
+
+
+@pytest.mark.parametrize("pos", [ADJ, ADJ_SAT])
+def test_adjective_synset_probability(pos):
+    synset = wn.Synset("test-en-adjective", pos)
+    freq = {ADJ: {synset.id: 2.0, None: 8.0}}
+    assert wn.ic.synset_probability(synset, freq) == 0.25
+    assert wn.ic.information_content(synset, freq) == -log(0.25)
+
+
+def test_explicit_satellite_adjective_counts():
+    synset = wn.Synset("test-en-adjective", ADJ_SAT)
+    freq = {
+        ADJ: {synset.id: 2.0, None: 8.0},
+        ADJ_SAT: {synset.id: 3.0, None: 6.0},
+    }
+    assert wn.ic.synset_probability(synset, freq) == 0.5
