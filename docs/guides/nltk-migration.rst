@@ -25,6 +25,31 @@ the results by language or lexicon.
 >>> en = wn.Wordnet('omw-en:1.4')
 >>> en.synsets('chat')                     # only the OMW English Wordnet
 
+Looking up synsets by offset
+----------------------------
+
+Unlike NLTK's ``synset_from_pos_and_offset()``, Wn looks up a synset by
+its identifier. Offsets are specific to a WordNet version. With
+``omw-en:1.4``, which is based on Princeton WordNet 3.0, the identifier
+includes the eight-digit, zero-padded offset and the part of speech.
+
+>>> import wn
+>>> from wn.util import synset_id_formatter
+>>> en = wn.Wordnet('omw-en:1.4')  # install with wn.download('omw-en:1.4')
+>>> omw_id = synset_id_formatter(prefix='omw-en')
+>>> en.synset(omw_id(offset=2001858, pos='v'))
+Synset('omw-en-02001858-v')
+
+For an offset string such as ``wn:00981304a``, remove the ``wn:``
+prefix, take the final character as the part of speech, and convert
+the preceding digits to an integer. If a lookup with ``a`` fails, try
+``s``: some sources label adjective satellites as ``a``, but Wn
+distinguishes them in synset identifiers.
+
+>>> offset = 'wn:00981304a'
+>>> en.synset(omw_id(offset=int(offset[3:-1]), pos='s'))
+Synset('omw-en-00981304-s')
+
 Equivalent Operations
 ---------------------
 
