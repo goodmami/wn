@@ -7,7 +7,7 @@
 * Running the tests or benchmarks no longer creates `~/.wn_data`
   ([#335])
 * Information content lookups can use shared adjective counts for satellite
-  adjectives.
+  adjectives ([#342]).
 
 
 ## [v1.1.1]
@@ -1003,3 +1003,4 @@ abandoned, but this is an entirely new codebase.
 [#328]: https://github.com/goodmami/wn/issues/328
 [#329]: https://github.com/goodmami/wn/issues/329
 [#335]: https://github.com/goodmami/wn/issues/335
+[#342]: https://github.com/goodmami/wn/issues/342
