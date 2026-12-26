@@ -36,8 +36,8 @@ def synset_probability(synset: Synset, freq: Freq) -> float:
     the IC weight for the synset and N is the total IC weight for all
     synsets with the same part of speech.
 
-    Satellite adjectives (POS ``s``) use the adjective bucket (``a``)
-    when the frequency mapping has no separate satellite bucket.
+    Satellite adjective POS (``s``) is normalized to adjective (``a``)
+    unless frequencies are provided separately for satellite adjectives.
 
     Note: this function is not generally used directly, but indirectly
     through :func:`information_content`.
