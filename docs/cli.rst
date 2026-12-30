@@ -154,5 +154,7 @@ problems and print a report.
 
 .. option:: --output-file FILE
 
-   Write the report to FILE as a JSON object instead of printing the
-   report to stdout.
+   Write validation findings to FILE as JSON instead of printing their
+   details to stdout. Validation status still appears on stdout. If all
+   lexicons pass, FILE is not created or changed. If more than one lexicon
+   fails, FILE contains only the last failing lexicon's report.
