@@ -36,11 +36,17 @@ def synset_probability(synset: Synset, freq: Freq) -> float:
     the IC weight for the synset and N is the total IC weight for all
     synsets with the same part of speech.
 
+    Satellite adjective POS (``s``) is normalized to adjective (``a``)
+    unless frequencies are provided separately for satellite adjectives.
+
     Note: this function is not generally used directly, but indirectly
     through :func:`information_content`.
 
     """
-    pos_freq = freq[synset.pos]
+    pos = synset.pos
+    if pos == ADJ_SAT and pos not in freq:
+        pos = ADJ
+    pos_freq = freq[pos]
     return pos_freq[synset.id] / pos_freq[None]
 
 
